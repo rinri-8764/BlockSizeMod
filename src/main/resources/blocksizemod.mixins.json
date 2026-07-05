@@ -3,7 +3,8 @@
 	"package": "com.rinri8764.blocksizemod.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"ExampleMixin"
+		"ExampleMixin",
+		"BlockItemMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

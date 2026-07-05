@@ -25,7 +25,7 @@ public final class ScaleManager {
 		double clamped = Math.clamp(scale, MIN_SCALE, MAX_SCALE);
 		attribute.setBaseValue(clamped);
 
-		BlockSizeMod.LOGGER.debug("{} scale changed to {} (requested {})",
+		BlockSizeMod.LOGGER.info("{} scale changed to {} (requested {})",
 				entity.getName().getString(), clamped, scale);
 	}
 
