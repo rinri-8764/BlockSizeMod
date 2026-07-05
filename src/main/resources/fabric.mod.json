@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "blocksizemod",
+	"version": "${version}",
+	"name": "Block Size Mod",
+	"description": "A Fabric mod for Minecraft 1.21.x.",
+	"authors": [
+		"rinri-8764"
+	],
+	"contact": {
+		"sources": "https://github.com/rinri-8764/BlockSizeMod"
+	},
+	"license": "MIT",
+	"icon": "assets/blocksizemod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.rinri8764.blocksizemod.BlockSizeMod"
+		],
+		"client": [
+			"com.rinri8764.blocksizemod.client.BlockSizeModClient"
+		]
+	},
+	"mixins": [
+		"blocksizemod.mixins.json",
+		{
+			"config": "blocksizemod.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
