@@ -1,6 +1,7 @@
 package com.rinri8764.blocksizemod;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 
 import net.minecraft.resources.Identifier;
@@ -28,6 +29,14 @@ public class BlockSizeMod implements ModInitializer {
 
 		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
 				ScaleManager.multiplyScale(player, SCALE_FACTOR_ON_BREAK));
+
+		ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+			if (!ModConfig.keepScaleOnRespawn) {
+				return;
+			}
+
+			ScaleManager.setScale(newPlayer, ScaleManager.getScale(oldPlayer));
+		});
 	}
 
 	public static Identifier id(String path) {
