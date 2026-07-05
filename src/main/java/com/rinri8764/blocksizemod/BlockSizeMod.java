@@ -1,6 +1,7 @@
 package com.rinri8764.blocksizemod;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 
 import net.minecraft.resources.Identifier;
 
@@ -9,6 +10,8 @@ import org.slf4j.LoggerFactory;
 
 public class BlockSizeMod implements ModInitializer {
 	public static final String MOD_ID = "blocksizemod";
+
+	private static final double SCALE_FACTOR_ON_BREAK = 0.99;
 
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
@@ -22,6 +25,9 @@ public class BlockSizeMod implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("BlockSizeMod initialized");
+
+		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
+				ScaleManager.multiplyScale(player, SCALE_FACTOR_ON_BREAK));
 	}
 
 	public static Identifier id(String path) {
